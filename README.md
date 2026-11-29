@@ -19,16 +19,16 @@ This is an independent distribution project, not a rewritten Matrix implementati
 
 ## Availability
 
-Distribution candidate: **v0.10.17-rv64.1**.
+Distribution version: **v0.10.17-rv64.1**.
 
 | Format | Technical status | Publication status |
 |---|---|---|
-| TAR.GZ | Validated | Pending release clearance |
-| DEB | Validated | Pending release clearance |
+| TAR.GZ | Validated | Technical Preview; see release assets |
+| DEB | Validated | Technical Preview; see release assets |
 | OCI | Locally validated | Distribution deferred |
-| SPDX SBOM | Schema validated | Pending release clearance |
+| SPDX SBOM | Schema validated | Technical Preview; see release assets |
 
-Approved artifacts will be available through [GitHub Releases](https://github.com/GROTAXE/matrix-conduit-riscv64/releases).
+Release assets and their availability are listed in [GitHub Releases](https://github.com/GROTAXE/matrix-conduit-riscv64/releases).
 
 ## Requirements
 
@@ -47,17 +47,23 @@ See [Compatibility](COMPATIBILITY.md) and [System Requirements](docs/SYSTEM-REQU
 
 ## Quick Start
 
-These instructions apply once approved release artifacts become available.
+These instructions apply to the native Technical Preview release assets.
 
 Use an isolated evaluation environment with non-sensitive data.
 
 ### Verify downloads
 
-Place both native release packages and their SHA256SUMS
-manifest in the same directory.
+Download the desired native package and SHA256SUMS
+from the same GitHub release into one directory.
+
+The consolidated manifest covers all published assets
+except the manifest itself.
+
+Confirm that the selected package is reported as OK.
+Do not proceed after a verification failure.
 
 ```sh
-sha256sum -c SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
 ```
 
 ### TAR.GZ
@@ -112,7 +118,7 @@ See [Installation Guide](docs/INSTALLATION.md).
 | ABI | LP64D |
 | Binary format | ELF64 PIE |
 | Binary size | 55,167,736 bytes |
-| Release channel | Technical Preview candidate |
+| Release channel | Technical Preview |
 
 ### Executable SHA256
 
@@ -138,10 +144,21 @@ The executable was compiled natively on physical RISC-V hardware.
 
 Final Cargo compilation time: **3h 06m 43s**.
 
+Build-path privacy required three native compilation iterations.
+Residual absolute paths were traced to the canonical Rust sysroot
+resolving through symbolic links to a different physical location.
+
+The correction was verified through a controlled diagnostic
+experiment before the final release build.
+
+See [Root Cause Analysis](docs/PROJECT-HISTORY.md#root-cause-analysis).
+
 ## Engineering Results
 
 - Six successful compatibility smoke checks.
 - Fourteen functional checks and one integrity check.
+- Authentication, room operations and message exchange verified.
+- Server restart and RocksDB persistence verified.
 - Seven known private-marker checks passed.
 - Three locally validated distribution formats.
 - License materials collected for 356 Cargo packages.
@@ -174,6 +191,15 @@ Do not expose this candidate to public federation or untrusted networks.
 Assessment baseline: November 2026.
 
 Known upstream dependency security findings remain unresolved.
+
+The executable includes Zstandard 1.5.6, a version within
+the affected range of CVE-2026-124851.
+
+Application-level exploitability has not been established.
+No security fix for this advisory is claimed.
+
+Use isolated environments with non-sensitive data.
+Do not expose the server to untrusted clients or compressed input.
 
 Successful functional testing does not establish production security readiness.
 

@@ -8,11 +8,14 @@ Checksums verify integrity but do not independently authenticate the publisher.
 
 ### Verify downloads
 
-Place both native release packages and their SHA256SUMS
-manifest in the same directory.
+Download the desired native package and SHA256SUMS
+from the same GitHub release into one directory.
+
+Confirm that the selected package is reported as OK.
+Do not proceed after a verification failure.
 
 ```sh
-sha256sum -c SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
 ```
 
 ### TAR.GZ

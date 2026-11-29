@@ -2,6 +2,14 @@
 
 The original linux/riscv64 OCI candidate passed local runtime validation.
 
+The validated image predates the removal of its general
+Apache-2.0 image-level license annotation.
+
+The current Dockerfile omits that annotation.
+
+The existing validated image was not rebuilt after this
+metadata-only source change.
+
 Public distribution of that image remains deferred pending security and corresponding-source compliance.
 
 ## Local Image Creation

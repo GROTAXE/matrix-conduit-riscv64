@@ -37,13 +37,13 @@ SYSROOT="$(realpath "$(rustup run 1.85.0 rustc --print sysroot)")"
 RUST_COMMIT="$(rustup run 1.85.0 rustc -vV |
     awk '/^commit-hash:/ {print $2}')"
 
-export RUSTFLAGS="--remap-path-prefix=$BUILD_ROOT=/build/conduit"
-RUSTFLAGS+=" --remap-path-prefix=$HOME=/build/home"
+export RUSTFLAGS="--remap-path-prefix=$HOME=/build/home"
+RUSTFLAGS+=" --remap-path-prefix=$BUILD_ROOT=/build/conduit"
 RUSTFLAGS+=" --remap-path-prefix=$SYSROOT=/build/rust-toolchain"
 RUSTFLAGS+=" --remap-path-prefix=$SYSROOT/lib/rustlib/src/rust=/rustc/$RUST_COMMIT"
 
-export CFLAGS="-ffile-prefix-map=$BUILD_ROOT=/build/conduit"
-CFLAGS+=" -ffile-prefix-map=$HOME=/build/home"
+export CFLAGS="-ffile-prefix-map=$HOME=/build/home"
+CFLAGS+=" -ffile-prefix-map=$BUILD_ROOT=/build/conduit"
 
 export CXXFLAGS="$CFLAGS"
 ```
@@ -55,6 +55,13 @@ Reference Rust compiler commit:
 Use simple build paths without whitespace or equals signs.
 
 Logical and physical filesystem paths must both be considered.
+
+Rust mappings are ordered from general to specific.
+The last matching Rust path mapping takes precedence.
+
+The reference release workspace did not overlap the home
+directory. The generalized order accommodates workspaces
+located within the home directory.
 
 The generalized build script may use additional workspace mappings.
 

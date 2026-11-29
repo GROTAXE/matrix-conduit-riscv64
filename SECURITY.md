@@ -2,11 +2,17 @@
 
 ## Release Status
 
-Technical Preview candidate.
+Technical Preview.
 
 Production security readiness has not been established.
 
-Known upstream dependency findings remain unresolved.
+Known upstream dependency findings remain unresolved,
+including the affected embedded Zstandard version.
+
+CVE-2026-124851 applicability to specific application
+execution paths has not been established.
+
+Do not expose this release to untrusted networks or data.
 
 Use isolated evaluation environments with non-sensitive data.
 

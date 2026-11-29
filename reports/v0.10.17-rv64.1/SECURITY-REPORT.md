@@ -107,3 +107,57 @@ Collected RocksDB materials include alternative license texts associated with th
 Final linkage and applicable license terms require review before binary distribution.
 
 The presence of license files in a source tree does not itself establish which license terms apply to the final executable.
+
+
+## Final Targeted Review - 2026-11-29
+
+### RocksDB
+
+The native RocksDB archive contained 327 object members.
+
+No object names matching the examined range_tree source
+files were found. No matching range-tree ELF symbols were
+reported by the targeted symbol review.
+
+These findings reduce the evidence for inclusion of that
+component in the executable. They do not constitute an
+exhaustive linkage analysis or independent legal opinion.
+
+The distribution retains collected third-party license
+materials and source-availability information.
+
+### MPL Source Archives
+
+Both retained MPL source archives passed the defined
+private-marker checks, including archived file contents
+and member metadata.
+
+### Embedded Zstandard
+
+Zstandard decompression symbols are present in the executable.
+
+The recorded vendored version is 1.5.6.
+
+CVE-2026-124851 affects Zstandard versions 1.5.1 through 1.5.7.
+
+Reference:
+https://access.redhat.com/security/cve/cve-2026-124851
+
+The targeted application source search found no direct
+matching Zstandard calls. This does not exclude invocation
+through RocksDB or other transitive dependencies.
+
+Application-level exploitability remains undetermined.
+
+### Distribution Decision
+
+The native packages are eligible for a limited Technical
+Preview release only upon the maintainer's explicit
+acceptance of the remaining risk and licensing assessment.
+
+The release is not security-certified or production-ready.
+
+OCI image distribution remains deferred.
+
+No upstream security patches or new application
+compilations were introduced during final documentation.

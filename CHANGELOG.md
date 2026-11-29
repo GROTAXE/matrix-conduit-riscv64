@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.10.17-rv64.1 — Unreleased
+## v0.10.17-rv64.1 - Technical Preview
 
 Initial structured RISC-V distribution candidate.
 
@@ -15,6 +15,9 @@ Initial structured RISC-V distribution candidate.
 - SPDX 2.3 dependency inventory.
 - Third-party license collection.
 - Upstream version monitoring.
+- Public build and installation documentation.
+- Final targeted security and native component review.
+- Consolidated release asset checksum manifest.
 
 ### Security
 
