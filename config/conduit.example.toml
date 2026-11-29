@@ -1,0 +1,14 @@
+# Isolated container evaluation only.
+# Temporary database. Not a production configuration.
+
+[global]
+server_name = "conduit-test.invalid"
+database_backend = "rocksdb"
+database_path = "/tmp/conduit-db"
+address = "127.0.0.1"
+port = 6167
+allow_registration = false
+allow_federation = false
+allow_check_for_updates = false
+trusted_servers = []
+db_cache_capacity_mb = 64.0

@@ -1,0 +1,17 @@
+Matrix Conduit RISC-V Port by GROTAXE
+
+Copyright 2026 GROTAXE
+Original build scripts, packaging and documentation contributions.
+
+Licensed under the Apache License, Version 2.0.
+
+Upstream software: Matrix Conduit
+Upstream repository: https://gitlab.com/famedly/conduit
+Upstream version: v0.10.17
+Upstream commit: d6e667a25ba40ed708b2de24ef3980609506d80a
+
+Original application authorship remains with its upstream contributors.
+
+Upstream and third-party components retain their applicable licenses and copyright notices.
+
+No upstream affiliation or endorsement is implied.
