@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: upstream-release-monitor
+  cancel-in-progress: false
+
 jobs:
   check-upstream:
     runs-on: ubuntu-latest
@@ -15,8 +19,40 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Check upstream stable releases
         shell: bash
-        run: bash scripts/check-upstream.sh
+        run: |
+          status=0
+          output="$(bash scripts/check-upstream.sh 2>&1)" || status=$?
+
+          printf '%s\n' "$output"
+
+          {
+            echo "## Upstream Release Check"
+            echo
+            echo '```text'
+            printf '%s\n' "$output"
+            echo '```'
+            echo
+            echo "Exit code: $status"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          case "$status" in
+            0)
+              echo "### UP_TO_DATE" >> "$GITHUB_STEP_SUMMARY"
+              echo "::notice::Supported upstream version is current."
+              ;;
+            3)
+              echo "### UPDATE_AVAILABLE" >> "$GITHUB_STEP_SUMMARY"
+              echo "::warning::A newer Conduit version is available."
+              ;;
+            *)
+              echo "### CHECK_FAILED" >> "$GITHUB_STEP_SUMMARY"
+              echo "::error::Upstream release check failed."
+              exit "$status"
+              ;;
+          esac
